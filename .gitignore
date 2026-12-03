@@ -1,0 +1,4 @@
+# Keep compiled binaries in GitHub Releases instead of git commits
+*.apk
+*.aab
+.DS_Store
