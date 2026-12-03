@@ -90,14 +90,16 @@ University life shouldn't mean juggling Excel advising slips, scattered PDF syll
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="assets/screenshots/screenshot-1.jpg" width="240" alt="Home & Schedule Overview" /><br /><sub><b>Workspace &amp; Routine</b></sub></td>
-      <td align="center"><img src="assets/screenshots/screenshot-2.jpg" width="240" alt="Degree & CGPA Tracking" /><br /><sub><b>CGPA &amp; Progress</b></sub></td>
-      <td align="center"><img src="assets/screenshots/screenshot-3.jpg" width="240" alt="Academic Toolkit" /><br /><sub><b>Student Tools</b></sub></td>
+      <td align="center"><img src="assets/screenshots/1.jpg" width="200" alt="Home and Interactive Feature Carousel" /><br /><sub><b>Home &amp; Feature Carousel</b></sub></td>
+      <td align="center"><img src="assets/screenshots/2.jpg" width="200" alt="Weekly Class Schedule Matrix" /><br /><sub><b>Weekly Schedule Matrix</b></sub></td>
+      <td align="center"><img src="assets/screenshots/3.jpg" width="200" alt="Study Hub and Pomodoro Focus Timer" /><br /><sub><b>Study Hub &amp; Focus Timer</b></sub></td>
+      <td align="center"><img src="assets/screenshots/4.jpg" width="200" alt="Academic Tools Directory" /><br /><sub><b>15 Student Tools Hub</b></sub></td>
     </tr>
     <tr>
-      <td align="center"><img src="assets/screenshots/screenshot-4.jpg" width="240" alt="Exam Readiness" /><br /><sub><b>Exam Readiness</b></sub></td>
-      <td align="center"><img src="assets/screenshots/screenshot-5.jpg" width="240" alt="Study Groups" /><br /><sub><b>Study Circles</b></sub></td>
-      <td align="center"><img src="assets/screenshots/screenshot-6.jpg" width="240" alt="Campus Marketplace" /><br /><sub><b>Campus Marketplace</b></sub></td>
+      <td align="center"><img src="assets/screenshots/5.jpg" width="200" alt="EWU Grade and CGPA Tracker" /><br /><sub><b>EWU Grade &amp; CGPA Tracker</b></sub></td>
+      <td align="center"><img src="assets/screenshots/6.jpg" width="200" alt="A4 PDF Cover Page Generator" /><br /><sub><b>A4 PDF Cover Generator</b></sub></td>
+      <td align="center"><img src="assets/screenshots/7.jpg" width="200" alt="Advising Visualizer and Live Section Search" /><br /><sub><b>Advising Visualizer</b></sub></td>
+      <td align="center"><img src="assets/screenshots/8.jpg" width="200" alt="Assignment Submitter and Code Export" /><br /><sub><b>Assignment Submitter</b></sub></td>
     </tr>
   </table>
 </div>
