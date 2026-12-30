@@ -6,17 +6,7 @@
   <br />
 
   <p>
-    <a href="https://github.com/AshikReza/ewu-semester-planner-app/releases/latest">
-      <img src="https://img.shields.io/github/v/release/AshikReza/ewu-semester-planner-app?style=for-the-badge&color=B45309&labelColor=171512&label=Release" alt="Latest Release" />
-    </a>
-    <a href="https://github.com/AshikReza/ewu-semester-planner-app/releases">
-      <img src="https://img.shields.io/github/downloads/AshikReza/ewu-semester-planner-app/total?style=for-the-badge&color=10B981&labelColor=171512&label=Downloads" alt="Total APK Downloads" />
-    </a>
-    <img src="https://img.shields.io/badge/Android-7.0%2B%20(arm64)-059669?style=for-the-badge&labelColor=171512&logo=android&logoColor=white" alt="Android 7.0+" />
-    <img src="https://img.shields.io/badge/Flutter-AOT%20%2B%20Impeller-D97706?style=for-the-badge&labelColor=171512&logo=flutter&logoColor=white" alt="Built with Flutter" />
-    <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/AshikReza/ewu-semester-planner-app">
-      <img src="https://img.shields.io/badge/Obtainium-Auto%20Updates-575046?style=for-the-badge&labelColor=171512" alt="Track in Obtainium" />
-    </a>
+    <a href="https://github.com/AshikReza/ewu-semester-planner-app/releases/latest"><img src="https://img.shields.io/github/v/release/AshikReza/ewu-semester-planner-app?style=for-the-badge&color=B45309&labelColor=171512&label=Release" alt="Latest Release" /></a>&nbsp;<a href="https://github.com/AshikReza/ewu-semester-planner-app/releases"><img src="https://img.shields.io/github/downloads/AshikReza/ewu-semester-planner-app/total?style=for-the-badge&color=10B981&labelColor=171512&label=Downloads" alt="Total APK Downloads" /></a>&nbsp;<img src="https://img.shields.io/badge/Android-7.0%2B-059669?style=for-the-badge&labelColor=171512&logo=android&logoColor=white" alt="Android 7.0+" />&nbsp;<img src="https://img.shields.io/badge/Flutter-arm64-D97706?style=for-the-badge&labelColor=171512&logo=flutter&logoColor=white" alt="Built with Flutter" />&nbsp;<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/AshikReza/ewu-semester-planner-app"><img src="https://img.shields.io/badge/Obtainium-Track-575046?style=for-the-badge&labelColor=171512" alt="Track in Obtainium" /></a>
   </p>
 
   <p>
@@ -302,21 +292,7 @@ Real screenshots captured directly from **SemPlan** on Android. Click any image 
   <br />
 
   <p>
-    <a href="https://ashikreza.github.io/ewu-semester-planner-app/">
-      <img src="https://img.shields.io/badge/App_Website-Visit_Live-B45309?style=for-the-badge&labelColor=171512" alt="App Website" />
-    </a>
-    <a href="https://ewu-semester-planner.vercel.app/">
-      <img src="https://img.shields.io/badge/Web_App-Open_Planner-10B981?style=for-the-badge&labelColor=171512" alt="Web App" />
-    </a>
-    <a href="https://github.com/AshikReza/ewu-semester-planner-app/releases/latest">
-      <img src="https://img.shields.io/badge/Releases-Latest_APK-D97706?style=for-the-badge&labelColor=171512" alt="Latest Release" />
-    </a>
-    <a href="https://github.com/AshikReza/ewu-semester-planner-app/issues">
-      <img src="https://img.shields.io/badge/Issues-Report_Bug-575046?style=for-the-badge&labelColor=171512" alt="Report Issue" />
-    </a>
-    <a href="https://ashik-reza.vercel.app/">
-      <img src="https://img.shields.io/badge/Developer-Ashik_Reza-292524?style=for-the-badge&labelColor=171512" alt="Developer Portfolio" />
-    </a>
+    <a href="https://ashikreza.github.io/ewu-semester-planner-app/"><img src="https://img.shields.io/badge/App_Website-Visit_Live-B45309?style=for-the-badge&labelColor=171512" alt="App Website" /></a>&nbsp;<a href="https://ewu-semester-planner.vercel.app/"><img src="https://img.shields.io/badge/Web_App-Open_Planner-10B981?style=for-the-badge&labelColor=171512" alt="Web App" /></a>&nbsp;<a href="https://github.com/AshikReza/ewu-semester-planner-app/releases/latest"><img src="https://img.shields.io/badge/Releases-Latest_APK-D97706?style=for-the-badge&labelColor=171512" alt="Latest Release" /></a>&nbsp;<a href="https://github.com/AshikReza/ewu-semester-planner-app/issues"><img src="https://img.shields.io/badge/Issues-Report_Bug-575046?style=for-the-badge&labelColor=171512" alt="Report Issue" /></a>&nbsp;<a href="https://ashik-reza.vercel.app/"><img src="https://img.shields.io/badge/Developer-Ashik_Reza-292524?style=for-the-badge&labelColor=171512" alt="Developer Portfolio" /></a>
   </p>
 
   <p>

@@ -1,104 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="EWU Semester Planner — Android App v1.1.0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="EWU Semester Planner — Android App v1.1.0">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#171512"/>
-      <stop offset="55%" stop-color="#141311"/>
-      <stop offset="100%" stop-color="#100F0D"/>
+      <stop offset="0%" stop-color="#191714"/>
+      <stop offset="52%" stop-color="#141311"/>
+      <stop offset="100%" stop-color="#0E0D0B"/>
     </linearGradient>
-    <radialGradient id="amberGlow" cx="76%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#D97706" stop-opacity="0.24"/>
-      <stop offset="50%" stop-color="#B45309" stop-opacity="0.08"/>
+    <radialGradient id="amberGlow" cx="77%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#B45309" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#141311" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="emeraldGlow" cx="18%" cy="82%" r="36%">
+    <radialGradient id="leftWarm" cx="14%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#141311" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="22%" cy="88%" r="34%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#141311" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="phoneScreen" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FAF9F6"/>
-      <stop offset="100%" stop-color="#EFEAE0"/>
+      <stop offset="100%" stop-color="#F0EBE1"/>
     </linearGradient>
-    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
-      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#F5F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F5F1EA" stroke-opacity="0.038" stroke-width="1"/>
     </pattern>
     <clipPath id="cardClip">
-      <rect width="1200" height="380" rx="24"/>
+      <rect width="1200" height="400" rx="24"/>
     </clipPath>
     <style>
-      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Plus Jakarta Sans", Helvetica, Arial, sans-serif; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace; }
 
-      .floatSlow { animation: floatSlow 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-      .floatAlt  { animation: floatAlt 7.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-      .floatChip { animation: floatChip 5.4s ease-in-out infinite; }
-      .floatChip2 { animation: floatChip2 6.4s ease-in-out infinite; }
-      .pulseDot  { animation: pulseDot 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-      .glowPulse { animation: glowPulse 7s ease-in-out infinite; }
-      .sweepLine { animation: sweepLine 4.8s ease-in-out infinite; }
-      .diamondSpin { animation: diamondPulse 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-      .ringExpand { animation: ringExpand 3.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      .barFill1 { animation: barBreath 4s ease-in-out infinite; transform-box: fill-box; transform-origin: left; }
-      .barFill2 { animation: barBreath 4s 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: left; }
-      .fadeUp1 { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
-      .fadeUp2 { animation: fadeUp 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both; }
-      .fadeUp3 { animation: fadeUp 0.7s 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+      /* Animations live only on inner group wrappers with no transform attribute */
+      .floatFront { animation: floatFront 6.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .floatBack  { animation: floatBack 7.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .floatChipA { animation: floatChipA 5.2s ease-in-out infinite; }
+      .floatChipB { animation: floatChipB 6.1s ease-in-out infinite; }
+      .pulseDot   { animation: pulseDot 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .ringExpand { animation: ringExpand 3.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      .sweepLine  { animation: sweepLine 5.2s ease-in-out infinite; }
+      .barBreath1 { animation: barBreath 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: left; }
+      .barBreath2 { animation: barBreath 4.2s 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: left; }
+      .diamondGlow { animation: diamondGlow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .ringSpin   { animation: ringSpin 44s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .fadeA { animation: gentleFade 0.8s ease-out both; }
+      .fadeB { animation: gentleFade 0.8s 0.12s ease-out both; }
+      .fadeC { animation: gentleFade 0.8s 0.24s ease-out both; }
 
-      @keyframes floatSlow {
-        0%, 100% { transform: translateY(0px) rotate(-2deg); }
-        50% { transform: translateY(-9px) rotate(-1deg); }
+      @keyframes floatFront {
+        0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+        50%      { transform: translateY(-9px) rotate(-0.5deg); }
       }
-      @keyframes floatAlt {
-        0%, 100% { transform: translateY(4px) rotate(6deg); }
-        50% { transform: translateY(-6px) rotate(4.5deg); }
+      @keyframes floatBack {
+        0%, 100% { transform: translateY(0px) rotate(6deg); }
+        50%      { transform: translateY(-11px) rotate(4.5deg); }
       }
-      @keyframes floatChip {
+      @keyframes floatChipA {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-6px); }
+        50%      { transform: translateY(-6px); }
       }
-      @keyframes floatChip2 {
+      @keyframes floatChipB {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(6px); }
+        50%      { transform: translateY(6px); }
       }
       @keyframes pulseDot {
         0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(0.85); }
+        50%      { opacity: 0.45; transform: scale(0.85); }
       }
       @keyframes ringExpand {
-        0% { transform: scale(1); opacity: 0.55; }
-        100% { transform: scale(2.6); opacity: 0; }
-      }
-      @keyframes glowPulse {
-        0%, 100% { opacity: 0.85; }
-        50% { opacity: 1; }
+        0%   { transform: scale(1); opacity: 0.6; }
+        100% { transform: scale(2.8); opacity: 0; }
       }
       @keyframes sweepLine {
-        0% { transform: translateX(-340px); opacity: 0; }
-        18% { opacity: 1; }
-        82% { opacity: 1; }
-        100% { transform: translateX(1220px); opacity: 0; }
-      }
-      @keyframes diamondPulse {
-        0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
-        50% { transform: scale(1.12) rotate(0deg); opacity: 1; }
+        0%   { transform: translateX(-340px); opacity: 0; }
+        16%  { opacity: 1; }
+        84%  { opacity: 1; }
+        100% { transform: translateX(1240px); opacity: 0; }
       }
       @keyframes barBreath {
-        0%, 100% { transform: scaleX(0.9); }
-        50% { transform: scaleX(1); }
+        0%, 100% { transform: scaleX(0.88); }
+        50%      { transform: scaleX(1); }
       }
-      @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
+      @keyframes diamondGlow {
+        0%, 100% { transform: scale(1); opacity: 0.92; }
+        50%      { transform: scale(1.16); opacity: 1; }
+      }
+      @keyframes ringSpin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+      @keyframes gentleFade {
+        from { opacity: 0; }
+        to   { opacity: 1; }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .floatSlow, .floatAlt, .floatChip, .floatChip2, .pulseDot, .glowPulse,
-        .sweepLine, .diamondSpin, .ringExpand, .barFill1, .barFill2,
-        .fadeUp1, .fadeUp2, .fadeUp3 {
+        .floatFront, .floatBack, .floatChipA, .floatChipB, .pulseDot,
+        .ringExpand, .sweepLine, .barBreath1, .barBreath2, .diamondGlow,
+        .ringSpin, .fadeA, .fadeB, .fadeC {
           animation: none !important;
           opacity: 1 !important;
         }
@@ -107,140 +112,164 @@
   </defs>
 
   <g clip-path="url(#cardClip)">
-    <!-- Background -->
-    <rect width="1200" height="380" fill="url(#bgGrad)"/>
-    <rect width="1200" height="380" fill="url(#grid)"/>
-    <rect width="1200" height="380" fill="url(#amberGlow)" class="glowPulse"/>
-    <rect width="1200" height="380" fill="url(#emeraldGlow)"/>
+    <!-- Layered Editorial Background -->
+    <rect width="1200" height="400" fill="url(#bgGrad)"/>
+    <rect width="1200" height="400" fill="url(#grid)"/>
+    <rect width="1200" height="400" fill="url(#amberGlow)"/>
+    <rect width="1200" height="400" fill="url(#leftWarm)"/>
+    <rect width="1200" height="400" fill="url(#emeraldGlow)"/>
 
-    <!-- Subtle top shimmer line -->
+    <!-- Top kinetic amber highlight rule -->
     <rect x="0" y="0" width="1200" height="1" fill="#F5F1EA" fill-opacity="0.1"/>
-    <rect x="0" y="0" width="320" height="2" fill="url(#shimmer)" class="sweepLine"/>
+    <rect x="0" y="0" width="320" height="2.5" fill="url(#shimmer)" class="sweepLine"/>
 
-    <!-- Outer subtle rim -->
-    <rect x="0.75" y="0.75" width="1198.5" height="378.5" rx="23.25" fill="none" stroke="#F5F1EA" stroke-opacity="0.11" stroke-width="1.5"/>
+    <!-- Subtle rounded border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="23.25" fill="none" stroke="#F5F1EA" stroke-opacity="0.12" stroke-width="1.5"/>
 
-    <!-- LEFT: Brand Badge + Typography -->
-    <g transform="translate(64, 58)">
-      <!-- Live Release Pill -->
-      <g class="fadeUp1">
-        <rect x="0" y="0" width="248" height="32" rx="16" fill="#1E1C19" stroke="#F5F1EA" stroke-opacity="0.14"/>
-        <circle cx="18" cy="16" r="4" fill="#10B981" class="pulseDot"/>
-        <circle cx="18" cy="16" r="4" fill="none" stroke="#10B981" stroke-width="1.5" class="ringExpand"/>
-        <text x="32" y="20.5" class="mono" font-size="11.5" font-weight="600" fill="#F59E0B">v1.1.0</text>
-        <text x="82" y="20.5" class="sans" font-size="11.5" fill="#D6CFC4">Android 7.0+  ·  Flutter</text>
+    <!-- ═══════════════ LEFT EDITORIAL COLUMN ═══════════════ -->
+    <g transform="translate(66, 56)">
+      <!-- Row 1: Release Status Pill (static outer <g>, fade-only animation!) -->
+      <g transform="translate(0, 0)">
+        <g class="fadeA">
+          <rect x="0" y="0" width="256" height="34" rx="17" fill="#1F1D1A" stroke="#F5F1EA" stroke-opacity="0.14"/>
+          <circle cx="19" cy="17" r="4.2" fill="#10B981" class="pulseDot"/>
+          <circle cx="19" cy="17" r="4.2" fill="none" stroke="#10B981" stroke-width="1.5" class="ringExpand"/>
+          <text x="34" y="21.5" class="mono" font-size="12" font-weight="600" fill="#F59E0B">v1.1.0</text>
+          <text x="86" y="21.5" class="sans" font-size="12" font-weight="500" fill="#D6CFC4">Android 7.0+  ·  Flutter</text>
+        </g>
       </g>
 
-      <!-- Main Title -->
-      <g class="fadeUp2" transform="translate(0, 74)">
-        <text x="0" y="34" class="sans" font-size="52" font-weight="700" letter-spacing="-1.6" fill="#FAF9F6">EWU Semester</text>
-        <text x="0" y="92" class="sans" font-size="52" font-weight="700" letter-spacing="-1.6" fill="#F59E0B">Planner</text>
-        <!-- Subtle diamond mark beside Planner -->
-        <path d="M 196 66 L 204 77 L 196 88 L 188 77 Z" fill="#F59E0B" class="diamondSpin"/>
+      <!-- Row 2: Main Display Headline (ample vertical spacing!) -->
+      <g transform="translate(0, 62)">
+        <g class="fadeB">
+          <text x="0" y="54" class="sans" font-size="58" font-weight="700" letter-spacing="-1.8" fill="#FAF9F6">EWU Semester</text>
+          <text x="0" y="118" class="sans" font-size="58" font-weight="700" letter-spacing="-1.8" fill="#F59E0B">Planner</text>
+          <!-- Signature Diamond Spark aligned neatly beside "Planner" -->
+          <g transform="translate(226, 98)">
+            <path d="M 0 -11 L 9 0 L 0 11 L -9 0 Z" fill="#F59E0B" class="diamondGlow"/>
+          </g>
+        </g>
       </g>
 
-      <!-- Subtitle -->
-      <g class="fadeUp3" transform="translate(0, 188)">
-        <text x="0" y="18" class="sans" font-size="17" fill="#C9C1B5">Your advising slip, offline class schedule, CGPA tracker,</text>
-        <text x="0" y="42" class="sans" font-size="17" fill="#C9C1B5">Study Hub, and 14 campus tools — in one calm Android app.</text>
+      <!-- Row 3: Subtitle -->
+      <g transform="translate(0, 206)">
+        <g class="fadeC">
+          <text x="0" y="20" class="sans" font-size="17" fill="#CFC7BB">Your advising slip, offline class schedule, CGPA tracker,</text>
+          <text x="0" y="45" class="sans" font-size="17" fill="#CFC7BB">Study Hub, and 14 campus tools — in one calm Android app.</text>
+        </g>
       </g>
 
-      <!-- Bottom spec pills -->
-      <g transform="translate(0, 250)">
-        <rect x="0" y="0" width="118" height="30" rx="8" fill="#1F1D19" stroke="#F5F1EA" stroke-opacity="0.1"/>
-        <text x="59" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#E7E1D7">14 Tools</text>
+      <!-- Row 4: Clean Spec Pills -->
+      <g transform="translate(0, 276)">
+        <rect x="0" y="0" width="112" height="32" rx="9" fill="#1F1D19" stroke="#F5F1EA" stroke-opacity="0.11"/>
+        <text x="56" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#ECE6DC">14 Tools</text>
 
-        <rect x="130" y="0" width="128" height="30" rx="8" fill="#1F1D19" stroke="#F5F1EA" stroke-opacity="0.1"/>
-        <text x="194" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#10B981">Offline-first</text>
+        <rect x="124" y="0" width="128" height="32" rx="9" fill="#1F1D19" stroke="#10B981" stroke-opacity="0.28"/>
+        <text x="188" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#34D399">Offline-first</text>
 
-        <rect x="270" y="0" width="142" height="30" rx="8" fill="#1F1D19" stroke="#F5F1EA" stroke-opacity="0.1"/>
-        <text x="341" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#F59E0B">SHA-256 Verified</text>
+        <rect x="264" y="0" width="144" height="32" rx="9" fill="#1F1D19" stroke="#F59E0B" stroke-opacity="0.28"/>
+        <text x="336" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#FBBF24">SHA-256 Verified</text>
 
-        <rect x="424" y="0" width="122" height="30" rx="8" fill="#1F1D19" stroke="#F5F1EA" stroke-opacity="0.1"/>
-        <text x="485" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#D6CFC4">arm64 · 26 MB</text>
+        <rect x="420" y="0" width="124" height="32" rx="9" fill="#1F1D19" stroke="#F5F1EA" stroke-opacity="0.11"/>
+        <text x="482" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#D6CFC4">arm64 · 26 MB</text>
       </g>
     </g>
 
-    <!-- RIGHT: Animated Abstract Dual-Phone Showcase -->
-    <g transform="translate(760, 22)">
-      <!-- Subtle orbital rings behind phones -->
-      <circle cx="200" cy="175" r="142" fill="none" stroke="#F59E0B" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="6 8"/>
-      <circle cx="200" cy="175" r="188" fill="none" stroke="#F5F1EA" stroke-opacity="0.06" stroke-width="1"/>
-
-      <!-- Back Angled Phone (Study Hub mini card) -->
-      <g class="floatAlt" transform="translate(184, 34)">
-        <rect x="0" y="0" width="144" height="278" rx="22" fill="#0E0D0B" stroke="#F5F1EA" stroke-opacity="0.2" stroke-width="1.5"/>
-        <rect x="7" y="7" width="130" height="264" rx="16" fill="#1D1B18"/>
-        <rect x="48" y="13" width="48" height="4" rx="2" fill="#3A352E"/>
-        <text x="19" y="42" class="sans" font-size="11" font-weight="700" fill="#FAF9F6">Study Hub</text>
-        <rect x="19" y="54" width="106" height="94" rx="12" fill="#27241F" stroke="#F5F1EA" stroke-opacity="0.08"/>
-        <circle cx="72" cy="96" r="28" fill="none" stroke="#3D3831" stroke-width="5"/>
-        <circle cx="72" cy="96" r="28" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="130 180" stroke-linecap="round" transform="rotate(-90 72 96)"/>
-        <text x="72" y="100" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FAF9F6">25:00</text>
-        <text x="72" y="137" text-anchor="middle" class="sans" font-size="8.5" fill="#B8B0A4">Focus Session</text>
-        <!-- Syllabus bars -->
-        <rect x="19" y="162" width="106" height="42" rx="10" fill="#27241F"/>
-        <text x="29" y="178" class="mono" font-size="8.5" fill="#F59E0B">CSE209 · 82%</text>
-        <rect x="29" y="186" width="86" height="5" rx="2.5" fill="#3A352E"/>
-        <rect x="29" y="186" width="70" height="5" rx="2.5" fill="#F59E0B" class="barFill1"/>
-        <rect x="19" y="214" width="106" height="42" rx="10" fill="#27241F"/>
-        <text x="29" y="230" class="mono" font-size="8.5" fill="#10B981">MAT104 · 68%</text>
-        <rect x="29" y="238" width="86" height="5" rx="2.5" fill="#3A352E"/>
-        <rect x="29" y="238" width="58" height="5" rx="2.5" fill="#10B981" class="barFill2"/>
+    <!-- ═══════════════ RIGHT DUAL-PHONE STAGE ═══════════════ -->
+    <g transform="translate(720, 26)">
+      <!-- Subtle orbital geometry -->
+      <g transform="translate(220, 174)">
+        <circle r="154" fill="none" stroke="#F59E0B" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="6 10" class="ringSpin"/>
+        <circle r="196" fill="none" stroke="#F5F1EA" stroke-opacity="0.06" stroke-width="1"/>
       </g>
 
-      <!-- Front Phone (Timetable & Icon mini card) -->
-      <g class="floatSlow" transform="translate(66, 20)">
-        <rect x="0" y="0" width="162" height="314" rx="26" fill="#0B0A08" stroke="#F5F1EA" stroke-opacity="0.24" stroke-width="1.5"/>
-        <rect x="8" y="8" width="146" height="298" rx="20" fill="url(#phoneScreen)"/>
-        <rect x="55" y="14" width="52" height="5" rx="2.5" fill="#1C1917" fill-opacity="0.22"/>
+      <!-- Back Phone: Study Hub (dark mode!) — cleanly positioned RIGHT -->
+      <g transform="translate(230, 42)">
+        <g class="floatBack">
+          <rect x="0" y="0" width="150" height="292" rx="24" fill="#0E0D0B" stroke="#F5F1EA" stroke-opacity="0.22" stroke-width="1.5"/>
+          <rect x="7" y="7" width="136" height="278" rx="18" fill="#1B1916"/>
+          <rect x="50" y="13" width="50" height="4" rx="2" fill="#3D3730"/>
+          <text x="20" y="44" class="sans" font-size="11.5" font-weight="700" fill="#FAF9F6">Study Hub</text>
 
-        <!-- App Header -->
-        <rect x="20" y="30" width="24" height="24" rx="7" fill="#171512"/>
-        <path d="M 32 34 L 35 38 L 32 42 L 29 38 Z" fill="#F59E0B"/>
-        <rect x="24" y="44" width="16" height="6" rx="1.5" fill="#FAF9F6"/>
-        <text x="51" y="41" class="sans" font-size="10.5" font-weight="700" fill="#171512">SemPlan</text>
-        <text x="51" y="51" class="mono" font-size="7.5" fill="#78716C">SPRING · 14.5 CR</text>
+          <!-- Radial Focus Timer -->
+          <rect x="20" y="56" width="110" height="98" rx="12" fill="#26231E" stroke="#F5F1EA" stroke-opacity="0.08"/>
+          <circle cx="75" cy="98" r="29" fill="none" stroke="#3D3831" stroke-width="5"/>
+          <circle cx="75" cy="98" r="29" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="134 185" stroke-linecap="round" transform="rotate(-90 75 98)"/>
+          <text x="75" y="102" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#FAF9F6">25:00</text>
+          <text x="75" y="141" text-anchor="middle" class="sans" font-size="8.5" fill="#B8B0A4">Focus Session</text>
 
-        <!-- Routine Cards -->
-        <rect x="20" y="68" width="122" height="58" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
-        <rect x="20" y="68" width="4" height="58" rx="2" fill="#D97706"/>
-        <text x="32" y="86" class="sans" font-size="10" font-weight="700" fill="#171512">CSE209 · Sec 03</text>
-        <text x="32" y="100" class="sans" font-size="8" fill="#57534E">Room AB1-701 · DZIM</text>
-        <text x="32" y="114" class="mono" font-size="8" fill="#B45309">08:30 – 10:00 AM</text>
+          <!-- Syllabus progress cards -->
+          <rect x="20" y="168" width="110" height="44" rx="10" fill="#26231E"/>
+          <text x="30" y="185" class="mono" font-size="8.5" fill="#F59E0B">CSE209 · 82%</text>
+          <rect x="30" y="193" width="90" height="5" rx="2.5" fill="#3D3831"/>
+          <rect x="30" y="193" width="74" height="5" rx="2.5" fill="#F59E0B" class="barBreath1"/>
 
-        <rect x="20" y="135" width="122" height="58" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
-        <rect x="20" y="135" width="4" height="58" rx="2" fill="#0284C7"/>
-        <text x="32" y="153" class="sans" font-size="10" font-weight="700" fill="#171512">MAT104 · Sec 14</text>
-        <text x="32" y="167" class="sans" font-size="8" fill="#57534E">Room FUB-602 · Lab</text>
-        <text x="32" y="181" class="mono" font-size="8" fill="#0369A1">11:50 – 01:20 PM</text>
-
-        <!-- CGPA Summary Pill -->
-        <rect x="20" y="204" width="122" height="52" rx="10" fill="#171512"/>
-        <text x="32" y="223" class="sans" font-size="8" fill="#B8B0A4">Cumulative CGPA</text>
-        <text x="32" y="244" class="mono" font-size="19" font-weight="700" fill="#F59E0B">3.86</text>
-        <text x="84" y="243" class="mono" font-size="9" fill="#E7E1D7">/ 4.00</text>
-
-        <!-- Bottom floating dock -->
-        <rect x="22" y="268" width="118" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
-        <circle cx="44" cy="282" r="4" fill="#D97706"/>
-        <circle cx="69" cy="282" r="3" fill="#D6D3D1"/>
-        <circle cx="93" cy="282" r="3" fill="#D6D3D1"/>
-        <circle cx="118" cy="282" r="3" fill="#D6D3D1"/>
+          <rect x="20" y="222" width="110" height="44" rx="10" fill="#26231E"/>
+          <text x="30" y="239" class="mono" font-size="8.5" fill="#34D399">MAT104 · 68%</text>
+          <rect x="30" y="247" width="90" height="5" rx="2.5" fill="#3D3831"/>
+          <rect x="30" y="247" width="62" height="5" rx="2.5" fill="#10B981" class="barBreath2"/>
+        </g>
       </g>
 
-      <!-- Floating micro-interaction chip: Synced -->
-      <g class="floatChip" transform="translate(8, 250)">
-        <rect x="0" y="0" width="108" height="32" rx="16" fill="#1F1D19" stroke="#10B981" stroke-opacity="0.45"/>
-        <circle cx="18" cy="16" r="4" fill="#10B981" class="pulseDot"/>
-        <text x="30" y="20" class="sans" font-size="11" font-weight="600" fill="#FAF9F6">Synced</text>
+      <!-- Front Phone: Warm Paper Schedule & CGPA — cleanly positioned LEFT -->
+      <g transform="translate(88, 22)">
+        <g class="floatFront">
+          <rect x="0" y="0" width="166" height="322" rx="27" fill="#0B0A08" stroke="#F5F1EA" stroke-opacity="0.28" stroke-width="1.5"/>
+          <rect x="8" y="8" width="150" height="306" rx="21" fill="url(#phoneScreen)"/>
+          <rect x="57" y="14" width="52" height="4.5" rx="2.25" fill="#1C1917" fill-opacity="0.22"/>
+
+          <!-- Brand Header -->
+          <rect x="20" y="30" width="26" height="26" rx="7" fill="#171512"/>
+          <path d="M 33 34 L 36 38 L 33 42 L 30 38 Z" fill="#F59E0B"/>
+          <rect x="25" y="45" width="16" height="6" rx="1.5" fill="#FAF9F6"/>
+          <text x="53" y="42" class="sans" font-size="11" font-weight="700" fill="#171512">SemPlan</text>
+          <text x="53" y="53" class="mono" font-size="7.5" fill="#78716C">SPRING · 14.5 CR</text>
+
+          <!-- Class Card 1 -->
+          <rect x="20" y="69" width="126" height="59" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <rect x="20" y="69" width="4" height="59" rx="2" fill="#D97706"/>
+          <text x="32" y="87" class="sans" font-size="10" font-weight="700" fill="#171512">CSE209 · Sec 03</text>
+          <text x="32" y="102" class="sans" font-size="8" fill="#57534E">Room AB1-701 · DZIM</text>
+          <text x="32" y="116" class="mono" font-size="8" fill="#B45309">08:30 – 10:00 AM</text>
+
+          <!-- Class Card 2 -->
+          <rect x="20" y="137" width="126" height="59" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <rect x="20" y="137" width="4" height="59" rx="2" fill="#0284C7"/>
+          <text x="32" y="155" class="sans" font-size="10" font-weight="700" fill="#171512">MAT104 · Sec 14</text>
+          <text x="32" y="170" class="sans" font-size="8" fill="#57534E">Room FUB-602 · Lab</text>
+          <text x="32" y="184" class="mono" font-size="8" fill="#0369A1">11:50 – 01:20 PM</text>
+
+          <!-- Dark CGPA Ledger Card -->
+          <rect x="20" y="207" width="126" height="54" rx="10" fill="#171512"/>
+          <text x="32" y="226" class="sans" font-size="8" fill="#B8B0A4">Cumulative CGPA</text>
+          <text x="32" y="248" class="mono" font-size="20" font-weight="700" fill="#F59E0B">3.86</text>
+          <text x="86" y="247" class="mono" font-size="9" fill="#E7E1D7">/ 4.00</text>
+
+          <!-- Bottom Navigation Dock -->
+          <rect x="22" y="274" width="122" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <circle cx="44" cy="288" r="4" fill="#D97706"/>
+          <circle cx="70" cy="288" r="3" fill="#D6D3D1"/>
+          <circle cx="96" cy="288" r="3" fill="#D6D3D1"/>
+          <circle cx="122" cy="288" r="3" fill="#D6D3D1"/>
+        </g>
       </g>
 
-      <!-- Floating micro-interaction chip: Offline -->
-      <g class="floatChip2" transform="translate(274, 34)">
-        <rect x="0" y="0" width="118" height="32" rx="16" fill="#1F1D19" stroke="#F59E0B" stroke-opacity="0.45"/>
-        <path d="M 18 11 L 23 16 L 18 21 L 13 16 Z" fill="#F59E0B"/>
-        <text x="30" y="20" class="sans" font-size="11" font-weight="600" fill="#FAF9F6">Zero Ads</text>
+      <!-- Floating Chip: Synced (bottom-left, clear of phones!) -->
+      <g transform="translate(8, 286)">
+        <g class="floatChipA">
+          <rect x="0" y="0" width="106" height="32" rx="16" fill="#1C1A17" stroke="#10B981" stroke-opacity="0.5"/>
+          <circle cx="18" cy="16" r="4" fill="#10B981" class="pulseDot"/>
+          <text x="31" y="20.5" class="sans" font-size="11.5" font-weight="600" fill="#FAF9F6">Synced</text>
+        </g>
+      </g>
+
+      <!-- Floating Chip: Zero Ads (top-right, clear of phones!) -->
+      <g transform="translate(324, 16)">
+        <g class="floatChipB">
+          <rect x="0" y="0" width="106" height="32" rx="16" fill="#1C1A17" stroke="#F59E0B" stroke-opacity="0.5"/>
+          <path d="M 18 11 L 23 16 L 18 21 L 13 16 Z" fill="#F59E0B"/>
+          <text x="31" y="20.5" class="sans" font-size="11.5" font-weight="600" fill="#FAF9F6">Zero Ads</text>
+        </g>
       </g>
     </g>
   </g>
