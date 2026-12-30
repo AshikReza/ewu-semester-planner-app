@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="SemPlan v1.1.0 Key Specs">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace; }
+      .bar1 { animation: barGlow 3.6s 0s ease-in-out infinite; }
+      .bar2 { animation: barGlow 3.6s 0.9s ease-in-out infinite; }
+      .bar3 { animation: barGlow 3.6s 1.8s ease-in-out infinite; }
+      .bar4 { animation: barGlow 3.6s 2.7s ease-in-out infinite; }
+      @keyframes barGlow {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar1, .bar2, .bar3, .bar4 { animation: none !important; opacity: 0.85 !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="132" rx="18" fill="#171512" stroke="#F5F1EA" stroke-opacity="0.1"/>
+
+  <!-- Column Dividers -->
+  <line x1="300" y1="26" x2="300" y2="106" stroke="#F5F1EA" stroke-opacity="0.1"/>
+  <line x1="600" y1="26" x2="600" y2="106" stroke="#F5F1EA" stroke-opacity="0.1"/>
+  <line x1="900" y1="26" x2="900" y2="106" stroke="#F5F1EA" stroke-opacity="0.1"/>
+
+  <!-- Stat 1 -->
+  <g transform="translate(150, 0)" text-anchor="middle">
+    <rect x="-24" y="18" width="48" height="3" rx="1.5" fill="#F59E0B" class="bar1"/>
+    <text x="0" y="72" class="sans" font-size="38" font-weight="700" fill="#FAF9F6">14</text>
+    <text x="0" y="98" class="sans" font-size="13" fill="#B8B0A4">Built-in Campus Tools</text>
+  </g>
+
+  <!-- Stat 2 -->
+  <g transform="translate(450, 0)" text-anchor="middle">
+    <rect x="-24" y="18" width="48" height="3" rx="1.5" fill="#10B981" class="bar2"/>
+    <text x="0" y="72" class="mono" font-size="34" font-weight="700" fill="#FAF9F6">26.35 MB</text>
+    <text x="0" y="98" class="sans" font-size="13" fill="#B8B0A4">Lightweight arm64 APK</text>
+  </g>
+
+  <!-- Stat 3 -->
+  <g transform="translate(750, 0)" text-anchor="middle">
+    <rect x="-24" y="18" width="48" height="3" rx="1.5" fill="#F59E0B" class="bar3"/>
+    <text x="0" y="72" class="sans" font-size="34" font-weight="700" fill="#FAF9F6">Android 7+</text>
+    <text x="0" y="98" class="sans" font-size="13" fill="#B8B0A4">Flutter AOT · API 24+</text>
+  </g>
+
+  <!-- Stat 4 -->
+  <g transform="translate(1050, 0)" text-anchor="middle">
+    <rect x="-24" y="18" width="48" height="3" rx="1.5" fill="#10B981" class="bar4"/>
+    <text x="0" y="72" class="sans" font-size="36" font-weight="700" fill="#10B981">100% Free</text>
+    <text x="0" y="98" class="sans" font-size="13" fill="#B8B0A4">Zero Ads · SHA-256 Verified</text>
+  </g>
+</svg>

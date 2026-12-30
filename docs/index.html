@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SemPlan — Android App for East West University</title>
+  <meta name="description" content="Download SemPlan (EWU Semester Planner) for Android. Import advising slips, read your weekly schedule offline, track CGPA, focus with Study Hub, and sync across devices." />
+  <meta name="theme-color" content="#FAF9F6" id="meta-theme-color" />
+  <meta property="og:title" content="SemPlan for Android — EWU Semester Planner" />
+  <meta property="og:description" content="Your advising slip, offline class routine, CGPA tracker, Study Hub, and 14 campus tools in one calm Android app." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/ewu-app-icon.png" />
+  <link rel="icon" type="image/png" href="assets/ewu-app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SemPlan home">
+        <span class="brand-icon">
+          <img src="assets/ewu-app-icon.png" alt="SemPlan app icon" width="32" height="32" />
+        </span>
+        <span class="brand-name">SemPlan</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#highlights">Highlights</a>
+        <a href="#screens">Screens</a>
+        <a href="#tools">Tools</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle light or dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="nav-cta" data-apk-link href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.0/EWU-Semester-Planner-v1.1.0-arm64-v8a.apk">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>Get APK</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" x2="20" y1="8" y2="8"/><line x1="4" x2="20" y1="16" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#highlights">Highlights</a>
+      <a href="#screens">Screens</a>
+      <a href="#tools">Tools</a>
+      <a href="#install">Install</a>
+      <a href="https://ewu-semester-planner.vercel.app/" target="_blank" rel="noopener">Open web app</a>
+      <a data-apk-link href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.0/EWU-Semester-Planner-v1.1.0-arm64-v8a.apk">Download APK (<span data-release-ver>v1.1.0</span>)</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <a class="release-pill" href="#install">
+            <strong data-release-ver>v1.1.0</strong>
+            <span>Now live for Android 7.0+</span>
+          </a>
+
+          <h1>Plan your semester, even offline.</h1>
+
+          <p class="hero-lead">
+            The native Flutter companion for East West University students. Import your advising slip, study with Pomodoro and flashcards, and sync grades with the web app.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-apk-link href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.0/EWU-Semester-Planner-v1.1.0-arm64-v8a.apk">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Download APK · <span data-release-size>26.4 MB</span></span>
+            </a>
+            <a class="btn btn-secondary" href="https://ewu-semester-planner.vercel.app/" target="_blank" rel="noopener">
+              <span>Open web app</span>
+            </a>
+          </div>
+
+          <div class="hero-meta" aria-label="App details">
+            <div class="hero-meta-item">
+              <span class="hero-meta-value">14 campus tools</span>
+              <span>One calm workspace</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-value">Offline-first</span>
+              <span>Firebase cloud sync</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-value">SHA-256 verified</span>
+              <span>Free and ad-free</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="phone-stage">
+            <div class="stage-aura" aria-hidden="true"></div>
+            <button class="phone-device phone-back" id="hero-back-btn" type="button" aria-label="Cycle to next app screen preview">
+              <img id="hero-phone-back" src="assets/screenshots/Schedule_section.jpg" alt="" />
+            </button>
+            <div class="phone-device phone-front">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <img id="hero-phone-img" src="assets/screenshots/Home_page.jpg" alt="SemPlan Android app Home screen" />
+            </div>
+          </div>
+
+          <div class="stage-tabs" role="tablist" aria-label="Preview app screens">
+            <button class="stage-tab" role="tab" type="button" aria-selected="true" data-index="0">Home</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-index="1">Routine</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-index="2">Study Hub</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-index="3">CGPA</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-index="4">Cover PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Editorial Highlights -->
+    <section class="section section-bordered" id="highlights">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Built around how EWU semesters actually run</h2>
+          <p>
+            Upload your advising files once and carry your routine, grades, and focus timer in your pocket all term.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
+            </span>
+            <h3>Advising slip &amp; faculty parsing</h3>
+            <p>
+              Import your official .xlsx advising slip to build rooms, times, and lab slots in seconds, then match faculty initials cleanly from the Offered Courses PDF.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </span>
+            <h3>Offline access with cloud sync</h3>
+            <p>
+              Timetables, notes, and grade trackers stay fast when campus Wi-Fi drops. Sign in with the native Google picker to mirror changes with the web app.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>Verified in-app updates</h3>
+            <p>
+              Update directly from Profile → App Updates. Every APK is checked against its GitHub SHA-256 digest before Android opens the installer.
+            </p>
+          </article>
+        </div>
+
+        <div class="spotlight reveal">
+          <div class="spotlight-phones">
+            <div class="spotlight-phone-a">
+              <img src="assets/screenshots/Daily_planner.jpg" alt="Smart Daily Planner screen" loading="lazy" />
+            </div>
+            <div class="spotlight-phone-b">
+              <img src="assets/screenshots/Study_hub.jpg" alt="Study Hub focus timer screen" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="spotlight-copy">
+            <h3>Every daily workflow, thoughtfully native</h3>
+            <p>
+              Designed for one-handed phone use with smooth 60fps transitions, dark mode, and print-ready exports straight to your gallery or downloads.
+            </p>
+            <ul class="benefit-list">
+              <li>
+                <strong>Smart Daily Planner</strong>
+                <span>Auto-plan timeline with breaks and Focus Mode</span>
+              </li>
+              <li>
+                <strong>Study Hub &amp; Recall</strong>
+                <span>Pomodoro timer, syllabus progress &amp; flashcards</span>
+              </li>
+              <li>
+                <strong>Framed PNG &amp; A4 PDF</strong>
+                <span>Export routines and EWU cover pages instantly</span>
+              </li>
+              <li>
+                <strong>Native Google Sign-In</strong>
+                <span>Seamless Firebase backup and web sync</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Dark Showcase Band -->
+    <section class="band-dark" id="screens">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Inside the Android app</h2>
+          <p>
+            Twelve real captures from the latest SemPlan build. Tap any screen to inspect it at full size.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <button class="shot-card" type="button" data-index="0">
+            <div class="shot-frame"><img src="assets/screenshots/Home_page.jpg" alt="Home overview" loading="lazy" /></div>
+            <div class="shot-label">Home overview <span>01</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="1">
+            <div class="shot-frame"><img src="assets/screenshots/Schedule_section.jpg" alt="Weekly schedule" loading="lazy" /></div>
+            <div class="shot-label">Weekly schedule <span>02</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="2">
+            <div class="shot-frame"><img src="assets/screenshots/Study_hub.jpg" alt="Study Hub" loading="lazy" /></div>
+            <div class="shot-label">Study Hub <span>03</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="3">
+            <div class="shot-frame"><img src="assets/screenshots/Tools_page.jpg" alt="Tools hub" loading="lazy" /></div>
+            <div class="shot-label">Tools hub <span>04</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="4">
+            <div class="shot-frame"><img src="assets/screenshots/Cgpa_page.jpg" alt="CGPA tracker" loading="lazy" /></div>
+            <div class="shot-label">CGPA tracker <span>05</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="5">
+            <div class="shot-frame"><img src="assets/screenshots/Cover_page.jpg" alt="Cover generator" loading="lazy" /></div>
+            <div class="shot-label">Cover generator <span>06</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="6">
+            <div class="shot-frame"><img src="assets/screenshots/Course%20planner.jpg" alt="Course planner" loading="lazy" /></div>
+            <div class="shot-label">Course planner <span>07</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="7">
+            <div class="shot-frame"><img src="assets/screenshots/Daily_planner.jpg" alt="Smart daily planner" loading="lazy" /></div>
+            <div class="shot-label">Smart daily planner <span>08</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="8">
+            <div class="shot-frame"><img src="assets/screenshots/Exam%20countdown%20page.jpg" alt="Exam countdown" loading="lazy" /></div>
+            <div class="shot-label">Exam countdown <span>09</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="9">
+            <div class="shot-frame"><img src="assets/screenshots/My_calander_page.jpg" alt="My calendar" loading="lazy" /></div>
+            <div class="shot-label">My calendar <span>10</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="10">
+            <div class="shot-frame"><img src="assets/screenshots/UG%20live%20tracker%20tool.jpg" alt="UG life tracker" loading="lazy" /></div>
+            <div class="shot-label">UG life tracker <span>11</span></div>
+          </button>
+          <button class="shot-card" type="button" data-index="11">
+            <div class="shot-frame"><img src="assets/screenshots/Profile_page.jpg" alt="Profile and updates" loading="lazy" /></div>
+            <div class="shot-label">Profile &amp; updates <span>12</span></div>
+          </button>
+        </div>
+
+        <p class="gallery-hint">Swipe sideways to browse all 12 screens.</p>
+      </div>
+    </section>
+
+    <!-- Open Hairline 14 Tools Index -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Fourteen student tools, one app</h2>
+          <p>
+            Filter by workflow to see every academic, planning, productivity, and community tool included in SemPlan.
+          </p>
+        </div>
+
+        <div class="tools-tabs" role="tablist" aria-label="Filter tools by category">
+          <button class="tools-tab" role="tab" type="button" aria-selected="true" data-cat="all">All (14)</button>
+          <button class="tools-tab" role="tab" type="button" aria-selected="false" data-cat="Academics">Academics (4)</button>
+          <button class="tools-tab" role="tab" type="button" aria-selected="false" data-cat="Planning">Planning (3)</button>
+          <button class="tools-tab" role="tab" type="button" aria-selected="false" data-cat="Productivity">Productivity (4)</button>
+          <button class="tools-tab" role="tab" type="button" aria-selected="false" data-cat="Community">Community (3)</button>
+        </div>
+
+        <div class="tools-grid reveal" id="tools-grid"></div>
+      </div>
+    </section>
+
+    <!-- Release Notes & Install -->
+    <section class="section section-bordered" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Release <span data-release-ver>v1.1.0</span></h2>
+          <p>
+            Direct arm64-v8a Android APK built with Flutter AOT and R8, verified with SHA-256 on GitHub Releases.
+          </p>
+        </div>
+
+        <div class="release-split">
+          <ol class="notes-list reveal">
+            <li><span class="mono">01</span><span><strong>Advising slip importer &amp; inline editor</strong> — Import official EWU .xlsx files, inspect sections and rooms, resolve faculty initials automatically, and edit lab/lecture slots cleanly.</span></li>
+            <li><span class="mono">02</span><span><strong>Smooth Hero Carousel &amp; Study Hub</strong> — Hardware-accelerated transitions, radial Pomodoro focus timer, ambient sounds, and per-course syllabus mastery tracking.</span></li>
+            <li><span class="mono">03</span><span><strong>Complete 14-tool student suite</strong> — Academics, Planning, Productivity, and Community tools unified in one calm, offline-ready Android workspace.</span></li>
+            <li><span class="mono">04</span><span><strong>Native Google Sign-In &amp; cloud sync</strong> — One-tap Android account picker backed by Firebase Auth and Cloud Firestore mirroring your web planner.</span></li>
+            <li><span class="mono">05</span><span><strong>Safe direct APK updates</strong> — Check new versions inside Profile → App Updates with automatic SHA-256 verification before installing.</span></li>
+          </ol>
+
+          <aside class="install-panel reveal">
+            <h3>Install on Android</h3>
+            <p class="install-sub mono">com.ashik.semplan · <span data-release-ver>v1.1.0</span> · arm64-v8a · <span data-release-size>26.4 MB</span></p>
+
+            <ol class="install-steps">
+              <li>
+                <span class="step-num">1</span>
+                <span>Download <strong data-apk-name>EWU-Semester-Planner-v1.1.0-arm64-v8a.apk</strong> from GitHub Releases.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span>Open the file and enable <strong>Install unknown apps</strong> for your browser or file manager.</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span>On Samsung devices with Auto Blocker, pause it briefly during install if prompted, then turn it back on.</span>
+              </li>
+            </ol>
+
+            <div class="checksum-box">
+              <div class="checksum-top">
+                <span>SHA-256 checksum</span>
+                <button class="copy-btn" type="button" id="copy-sha">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span id="copy-sha-label">Copy</span>
+                </button>
+              </div>
+              <p class="checksum-hash" id="sha-text">2613C8D1B6075E7B429DBB87CAF7670F22F4F227A19DE945B0FB405842FE8E81</p>
+            </div>
+
+            <div class="install-links">
+              <a class="btn btn-primary" data-apk-link href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.0/EWU-Semester-Planner-v1.1.0-arm64-v8a.apk">
+                Download <span data-release-ver>v1.1.0</span> APK
+              </a>
+              <div class="install-sublinks">
+                <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/AshikReza/ewu-semester-planner-app" target="_blank" rel="noopener">Track in Obtainium</a>
+                <a href="https://github.com/AshikReza/ewu-semester-planner-app/releases" target="_blank" rel="noopener">All releases</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">
+          <img src="assets/ewu-app-icon.png" alt="SemPlan" width="32" height="32" />
+        </span>
+        <div>
+          <div class="brand-name">EWU Semester Planner</div>
+          <div class="footer-meta mono" id="footer-copy">v1.1.0 · © 2026 · Built by Ashik Reza</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://ewu-semester-planner.vercel.app/" target="_blank" rel="noopener">Web app</a>
+        <a href="https://github.com/AshikReza/ewu-semester-planner-app" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/AshikReza/ewu-semester-planner-app/issues" target="_blank" rel="noopener">Report issue</a>
+        <a href="https://ashik-reza.vercel.app/" target="_blank" rel="noopener">Developer</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="assets/screenshots/Home_page.jpg" alt="Home overview" />
+      <div class="lightbox-bar">
+        <span id="lightbox-title">Home overview</span>
+        <div class="lightbox-controls">
+          <button class="lightbox-btn" type="button" id="lb-prev" aria-label="Previous screenshot">Prev</button>
+          <button class="lightbox-btn" type="button" id="lb-next" aria-label="Next screenshot">Next</button>
+          <button class="lightbox-btn" type="button" id="lb-close" aria-label="Close preview">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
