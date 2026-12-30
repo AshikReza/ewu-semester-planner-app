@@ -3,9 +3,36 @@
 
   const root = document.documentElement;
   const metaTheme = document.getElementById("meta-theme-color");
+  const header = document.getElementById("site-header");
+  const scrollProgress = document.getElementById("scroll-progress");
   const FALLBACK_VERSION = "v1.1.0";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ── Light / Dark Theme Persistence ──
+  // ── Scroll Progress Hairline & Header Elevation (passive rAF-throttled) ──
+  let scrollTicking = false;
+  function updateScrollUi() {
+    const y = window.scrollY || 0;
+    if (header) header.classList.toggle("is-scrolled", y > 12);
+    if (scrollProgress) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, y / maxScroll));
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    scrollTicking = false;
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollUi);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUi();
+
+  // ── Light / Dark Theme Persistence + Icon Micro-Rotation ──
   function applyTheme(mode) {
     root.setAttribute("data-theme", mode);
     if (metaTheme) {
@@ -26,11 +53,15 @@
   const themeBtn = document.getElementById("theme-toggle");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      themeBtn.classList.add("is-switching");
+      window.setTimeout(() => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        themeBtn.classList.remove("is-switching");
+      }, 90);
     });
   }
 
-  // ── Mobile Navigation Drawer ──
+  // ── Mobile Navigation Drawer (CSS grid-template-rows animation) ──
   const menuBtn = document.getElementById("menu-toggle");
   const drawer = document.getElementById("mobile-drawer");
   if (menuBtn && drawer) {
@@ -43,6 +74,69 @@
         drawer.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
       });
+    });
+  }
+
+  // ── Reusable Sliding Pill Glider (GPU transform only, no width anim!) ──
+  function bindTabGlider(containerId, gliderId, tabSelector) {
+    const container = document.getElementById(containerId);
+    const glider = document.getElementById(gliderId);
+    if (!container || !glider) return () => {};
+
+    container.classList.add("has-glider");
+
+    function moveTo(activeTab, instant = false) {
+      if (!activeTab) return;
+      const cRect = container.getBoundingClientRect();
+      const tRect = activeTab.getBoundingClientRect();
+      const offsetX = tRect.left - cRect.left + container.scrollLeft;
+      const scaleW = tRect.width;
+
+      if (instant) {
+        const prev = glider.style.transition;
+        glider.style.transition = "none";
+        glider.style.width = `${scaleW}px`;
+        glider.style.transform = `translateX(${offsetX}px)`;
+        void glider.offsetWidth;
+        glider.style.transition = prev;
+        return;
+      }
+      glider.style.width = `${scaleW}px`;
+      glider.style.transform = `translateX(${offsetX}px)`;
+    }
+
+    const sync = (instant = false) => {
+      const active = container.querySelector(`${tabSelector}[aria-selected="true"]`);
+      moveTo(active, instant);
+    };
+
+    window.requestAnimationFrame(() => sync(true));
+    window.addEventListener("resize", () => sync(true), { passive: true });
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => sync(true));
+    }
+    return sync;
+  }
+
+  // ── Subtle Pointer 3D Tilt on Desktop Hero Phones ──
+  const phoneStage = document.querySelector(".phone-stage");
+  if (phoneStage && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    const inner = document.createElement("div");
+    inner.className = "phone-tilt-group";
+    while (phoneStage.firstChild) {
+      inner.appendChild(phoneStage.firstChild);
+    }
+    phoneStage.appendChild(inner);
+
+    phoneStage.addEventListener("pointermove", (e) => {
+      const rect = phoneStage.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      inner.style.transform = `rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
+    });
+
+    phoneStage.addEventListener("pointerleave", () => {
+      inner.style.transform = "rotateX(0deg) rotateY(0deg)";
     });
   }
 
@@ -85,6 +179,7 @@
   const heroBackImg = document.getElementById("hero-phone-back");
   const heroBackBtn = document.getElementById("hero-back-btn");
   const stageTabs = document.querySelectorAll(".stage-tab");
+  const syncStageGlider = bindTabGlider("stage-tabs", "stage-glider", ".stage-tab");
 
   function setHeroScreen(idx) {
     const nextIdx = (idx + heroScreens.length) % heroScreens.length;
@@ -95,6 +190,7 @@
     stageTabs.forEach((tab) => {
       tab.setAttribute("aria-selected", String(Number(tab.getAttribute("data-index")) === heroIdx));
     });
+    syncStageGlider(false);
 
     heroFrontImg.classList.add("is-swapping");
     heroBackImg.classList.add("is-swapping");
@@ -120,7 +216,23 @@
     });
   }
 
-  // ── 14 Tools Open Ledger ──
+  // ── Tactile APK Download Button Feedback (non-blocking) ──
+  document.querySelectorAll("[data-apk-link]").forEach((link) => {
+    if (link.closest(".mobile-drawer")) return;
+    link.addEventListener("click", () => {
+      const labelEl = link.querySelector("span");
+      if (!labelEl || link.dataset.state === "downloading") return;
+      const originalHtml = labelEl.innerHTML;
+      link.dataset.state = "downloading";
+      labelEl.textContent = "Starting download…";
+      window.setTimeout(() => {
+        delete link.dataset.state;
+        labelEl.innerHTML = originalHtml;
+      }, 2800);
+    });
+  });
+
+  // ── 14 Tools Open Ledger with Sliding Glider + Staggered Filter ──
   const tools = [
     { n: "01", name: "CGPA Tracker", cat: "Academics", desc: "Live grade tracking, target CGPA simulation, and full CSE roadmap progress." },
     { n: "02", name: "Exam Countdown", cat: "Academics", desc: "Track midterm and final exam dates with reminders and calendar export." },
@@ -140,12 +252,15 @@
 
   const toolsGrid = document.getElementById("tools-grid");
   const toolsTabs = document.querySelectorAll(".tools-tab");
+  const syncToolsGlider = bindTabGlider("tools-tabs", "tools-glider", ".tools-tab");
 
   function renderTools(filter) {
     if (!toolsGrid) return;
     const list = filter === "all" ? tools : tools.filter((t) => t.cat === filter);
-    toolsGrid.innerHTML = list.map((t) => `
-      <article class="tool-row">
+    toolsGrid.innerHTML = list
+      .map(
+        (t, idx) => `
+      <article class="tool-row" style="--i:${Math.min(idx, 12)}">
         <span class="tool-num">${t.n}</span>
         <div class="tool-body">
           <div class="tool-title-row">
@@ -155,7 +270,9 @@
           <p class="tool-desc">${t.desc}</p>
         </div>
       </article>
-    `).join("");
+    `
+      )
+      .join("");
   }
 
   renderTools("all");
@@ -163,11 +280,12 @@
     tab.addEventListener("click", () => {
       toolsTabs.forEach((t) => t.setAttribute("aria-selected", "false"));
       tab.setAttribute("aria-selected", "true");
+      syncToolsGlider(false);
       renderTools(tab.getAttribute("data-cat"));
     });
   });
 
-  // ── 12-Screen Lightbox ──
+  // ── 12-Screen Lightbox with Crossfade & Touch Swipe ──
   const shots = [
     { src: "assets/screenshots/Home_page.jpg", title: "Home overview" },
     { src: "assets/screenshots/Schedule_section.jpg", title: "Weekly schedule" },
@@ -184,22 +302,43 @@
   ];
 
   let lbIdx = 0;
+  let lastTrigger = null;
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightbox-img");
   const lbTitle = document.getElementById("lightbox-title");
 
-  function showShot(i) {
+  function showShot(i, animate = true) {
     if (!lbImg || !lbTitle) return;
     lbIdx = (i + shots.length) % shots.length;
-    lbImg.src = shots[lbIdx].src;
-    lbImg.alt = shots[lbIdx].title;
-    lbTitle.textContent = shots[lbIdx].title;
+    const item = shots[lbIdx];
+    if (!animate || reducedMotion) {
+      lbImg.src = item.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      return;
+    }
+    lbImg.classList.add("is-swapping");
+    window.setTimeout(() => {
+      lbImg.src = item.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbImg.classList.remove("is-swapping");
+    }, 110);
+  }
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove("open");
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
   }
 
   if (lb) {
     document.querySelectorAll(".shot-card").forEach((btn) => {
       btn.addEventListener("click", () => {
-        showShot(Number(btn.getAttribute("data-index")));
+        lastTrigger = btn;
+        showShot(Number(btn.getAttribute("data-index")), false);
         lb.classList.add("open");
       });
     });
@@ -209,19 +348,34 @@
     const closeBtn = document.getElementById("lb-close");
     if (prevBtn) prevBtn.addEventListener("click", () => showShot(lbIdx - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => showShot(lbIdx + 1));
-    if (closeBtn) closeBtn.addEventListener("click", () => lb.classList.remove("open"));
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
     lb.addEventListener("click", (e) => {
-      if (e.target === lb) lb.classList.remove("open");
+      if (e.target === lb) closeLightbox();
     });
+
+    // Touch swipe inside lightbox on mobile
+    let touchStartX = null;
+    lb.addEventListener("touchstart", (e) => {
+      touchStartX = e.touches[0]?.clientX ?? null;
+    }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (touchStartX === null) return;
+      const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+      if (Math.abs(dx) > 48) {
+        showShot(dx < 0 ? lbIdx + 1 : lbIdx - 1);
+      }
+      touchStartX = null;
+    }, { passive: true });
+
     document.addEventListener("keydown", (e) => {
       if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") showShot(lbIdx - 1);
       if (e.key === "ArrowRight") showShot(lbIdx + 1);
     });
   }
 
-  // ── Copy SHA-256 Checksum ──
+  // ── Copy SHA-256 Checksum (silent label confirmation) ──
   const copyBtn = document.getElementById("copy-sha");
   const copyLabel = document.getElementById("copy-sha-label");
   const shaEl = document.getElementById("sha-text");
@@ -229,11 +383,17 @@
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(shaEl.textContent.trim());
+        copyBtn.dataset.state = "copied";
         copyLabel.textContent = "Copied";
-        window.setTimeout(() => { copyLabel.textContent = "Copy"; }, 1800);
+        window.setTimeout(() => {
+          delete copyBtn.dataset.state;
+          copyLabel.textContent = "Copy";
+        }, 2200);
       } catch (_) {
         copyLabel.textContent = "Failed";
-        window.setTimeout(() => { copyLabel.textContent = "Copy"; }, 1800);
+        window.setTimeout(() => {
+          copyLabel.textContent = "Copy";
+        }, 2000);
       }
     });
   }
@@ -273,7 +433,6 @@
       }
       setFooterVersion(ver);
 
-      // Update SHA-256 if embedded in release body
       const match = typeof data.body === "string" ? data.body.match(/\b([0-9a-fA-F]{64})\b/) : null;
       if (match && shaEl) {
         shaEl.textContent = match[1].toUpperCase();
@@ -281,17 +440,26 @@
     })
     .catch(() => undefined);
 
-  // ── Single Subtle Scroll Reveal ──
+  // ── Staggered Single-Pass Scroll Reveals ──
   const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06 });
+  reveals.forEach((el, idx) => {
+    const siblings = el.parentElement ? Array.from(el.parentElement.querySelectorAll(":scope > .reveal")) : [];
+    const sibIndex = siblings.indexOf(el);
+    el.style.setProperty("--reveal-i", String(sibIndex >= 0 ? Math.min(sibIndex, 4) : idx % 3));
+  });
+
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06 }
+    );
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("in"));

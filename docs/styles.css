@@ -1209,3 +1209,360 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
   .install-panel { padding: 22px; }
 }
+
+/* ── Micro-Interaction Layer (GPU-only transform/opacity, reduced-motion safe) ── */
+
+/* 1. Hairline Scroll Progress Bar */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease);
+  pointer-events: none;
+}
+
+.site-header.is-scrolled .scroll-progress {
+  opacity: 0.9;
+}
+
+.site-header {
+  transition: background-color var(--dur-short) var(--ease),
+    border-color var(--dur-short) var(--ease),
+    box-shadow var(--dur-short) var(--ease);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--rule-strong);
+  box-shadow: 0 4px 20px -12px rgba(23, 21, 18, 0.14);
+}
+
+/* 2. Theme Toggle Icon Morph */
+.icon-btn svg {
+  transition: transform var(--dur-short) var(--ease), opacity var(--dur-micro) var(--ease);
+}
+
+.icon-btn:hover svg {
+  transform: scale(1.08);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+#theme-toggle.is-switching svg {
+  transform: rotate(90deg) scale(0.75);
+}
+
+/* 3. Smooth Grid-Row Mobile Drawer (no height animation!) */
+.mobile-drawer {
+  display: grid !important;
+  grid-template-rows: 0fr;
+  padding: 0 24px !important;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  transition: grid-template-rows var(--dur-short) var(--ease),
+    border-color var(--dur-short) var(--ease),
+    background-color var(--dur-short) var(--ease);
+}
+
+.mobile-drawer-inner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--dur-micro) var(--ease),
+    transform var(--dur-short) var(--ease),
+    padding var(--dur-short) var(--ease);
+}
+
+.mobile-drawer.open {
+  grid-template-rows: 1fr;
+  border-top-color: var(--rule);
+  border-bottom-color: var(--rule-strong);
+}
+
+.mobile-drawer.open .mobile-drawer-inner {
+  opacity: 1;
+  transform: translateY(0);
+  padding: 10px 0 18px;
+}
+
+/* 4. Tactile Button Press & Download Feedback */
+.btn:active,
+.nav-cta:active,
+.copy-btn:active,
+.lightbox-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+[data-apk-link][data-state="downloading"] {
+  background-color: #059669 !important;
+  color: #faf9f6 !important;
+  border-color: #059669 !important;
+}
+
+.copy-btn[data-state="copied"] {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: #047857;
+}
+
+html[data-theme="dark"] .copy-btn[data-state="copied"] {
+  color: #34d399;
+}
+
+/* 5. Sliding Pill Glider for Hero Stage & Tools Filter Tabs */
+.stage-tabs,
+.tools-tabs {
+  position: relative;
+}
+
+.tab-glider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background-color: var(--surface);
+  box-shadow: 0 1px 4px rgba(23, 21, 18, 0.1), 0 0 0 1px rgba(23, 21, 18, 0.04);
+  transition: transform var(--dur-short) var(--ease), opacity var(--dur-micro) var(--ease);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="dark"] .tab-glider {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(244, 239, 231, 0.08);
+}
+
+.stage-tab,
+.tools-tab {
+  position: relative;
+  z-index: 1;
+}
+
+.stage-tabs.has-glider .stage-tab[aria-selected="true"],
+.tools-tabs.has-glider .tools-tab[aria-selected="true"] {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* 6. Subtle Pointer 3D Tilt Wrapper on Hero Stage */
+.phone-stage {
+  perspective: 1100px;
+}
+
+.phone-tilt-group {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--ease);
+}
+
+.stage-aura {
+  transition: transform 520ms var(--ease);
+}
+
+.phone-stage:hover .stage-aura {
+  transform: scale(1.06);
+}
+
+/* 7. Staggered Pillar & Spotlight Depth Interaction */
+.pillars-grid .pillar {
+  transition: transform var(--dur-short) var(--ease);
+}
+
+.pillars-grid .pillar:hover {
+  transform: translateY(-3px);
+}
+
+.pillar-icon {
+  transition: transform var(--dur-short) var(--ease), background-color var(--dur-short) var(--ease);
+}
+
+.pillar:hover .pillar-icon {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.spotlight-phone-a,
+.spotlight-phone-b {
+  transition: transform 420ms var(--ease), box-shadow 420ms var(--ease);
+}
+
+.spotlight-phones:hover .spotlight-phone-a {
+  transform: translate(-22px, -16px) rotate(-2deg);
+}
+
+.spotlight-phones:hover .spotlight-phone-b {
+  transform: translate(22px, 24px) rotate(2deg);
+}
+
+.benefit-list li {
+  transition: padding-left var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease);
+}
+
+.benefit-list li:hover {
+  padding-left: 8px;
+  border-bottom-color: var(--accent);
+}
+
+/* 8. Dark Ink Gallery Card Elevation & Focus */
+.shot-card {
+  position: relative;
+}
+
+.shot-frame {
+  transition: border-color var(--dur-short) var(--ease), box-shadow var(--dur-short) var(--ease);
+}
+
+.shot-card:hover .shot-frame,
+.shot-card:focus-visible .shot-frame {
+  border-color: rgba(245, 158, 11, 0.52);
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.65);
+}
+
+.shot-label span {
+  transition: color var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
+}
+
+.shot-card:hover .shot-label span {
+  color: var(--accent);
+  transform: translateX(-2px);
+}
+
+/* 9. Tools Ledger Row Hover & Staggered Filter Entrance */
+@keyframes rowEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tool-row {
+  animation: rowEnter 320ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+  transition: border-color var(--dur-short) var(--ease), transform var(--dur-short) var(--ease);
+}
+
+.tool-row:hover {
+  border-bottom-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.tool-row:hover .tool-num {
+  color: var(--accent);
+}
+
+.tool-num {
+  transition: color var(--dur-micro) var(--ease);
+}
+
+/* 10. Release Notes Row Micro-Highlight */
+.notes-list li {
+  transition: border-color var(--dur-short) var(--ease), transform var(--dur-short) var(--ease);
+}
+
+.notes-list li:hover {
+  border-bottom-color: var(--rule-strong);
+  transform: translateX(4px);
+}
+
+.install-steps .step-num {
+  transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), transform var(--dur-short) var(--ease);
+}
+
+.install-steps li:hover .step-num {
+  background-color: var(--accent);
+  color: #faf9f6;
+  transform: scale(1.08);
+}
+
+/* 11. Smooth Animated Lightbox Open / Close & Image Swap */
+.lightbox {
+  display: flex !important;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 220ms var(--ease), visibility 220ms var(--ease);
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.lightbox-inner {
+  transform: scale(0.95) translateY(10px);
+  transition: transform 280ms var(--ease);
+}
+
+.lightbox.open .lightbox-inner {
+  transform: scale(1) translateY(0);
+}
+
+.lightbox img {
+  transition: opacity 180ms var(--ease), transform 220ms var(--ease);
+}
+
+.lightbox img.is-swapping {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+/* 12. Staggered Scroll Reveals */
+.reveal {
+  transition-delay: calc(var(--reveal-i, 0) * 65ms);
+}
+
+/* 13. Focus Rings Never Animate */
+:focus-visible {
+  transition: none !important;
+}
+
+/* 14. Strict Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .tab-glider,
+  .phone-tilt-group,
+  .spotlight-phone-a,
+  .spotlight-phone-b,
+  .tool-row,
+  .notes-list li,
+  .shot-card,
+  .shot-frame,
+  .lightbox,
+  .lightbox-inner,
+  .mobile-drawer,
+  .mobile-drawer-inner,
+  .icon-btn svg {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tool-row {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .spotlight-phones:hover .spotlight-phone-a,
+  .spotlight-phones:hover .spotlight-phone-b,
+  .tool-row:hover,
+  .notes-list li:hover,
+  .pillars-grid .pillar:hover,
+  .benefit-list li:hover {
+    transform: none !important;
+    padding-left: 0 !important;
+  }
+}

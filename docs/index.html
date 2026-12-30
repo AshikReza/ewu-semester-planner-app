@@ -17,7 +17,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="SemPlan home">
         <span class="brand-icon">
@@ -49,12 +50,14 @@
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#highlights">Highlights</a>
-      <a href="#screens">Screens</a>
-      <a href="#tools">Tools</a>
-      <a href="#install">Install</a>
-      <a href="https://ewu-semester-planner.vercel.app/" target="_blank" rel="noopener">Open web app</a>
-      <a data-apk-link href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.0/EWU-Semester-Planner-v1.1.0-arm64-v8a.apk">Download APK (<span data-release-ver>v1.1.0</span>)</a>
+      <div class="mobile-drawer-inner">
+        <a href="#highlights">Highlights</a>
+        <a href="#screens">Screens</a>
+        <a href="#tools">Tools</a>
+        <a href="#install">Install</a>
+        <a href="https://ewu-semester-planner.vercel.app/" target="_blank" rel="noopener">Open web app</a>
+        <a data-apk-link href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.0/EWU-Semester-Planner-v1.1.0-arm64-v8a.apk">Download APK (<span data-release-ver>v1.1.0</span>)</a>
+      </div>
     </div>
   </header>
 
@@ -112,7 +115,8 @@
             </div>
           </div>
 
-          <div class="stage-tabs" role="tablist" aria-label="Preview app screens">
+          <div class="stage-tabs" role="tablist" aria-label="Preview app screens" id="stage-tabs">
+            <span class="tab-glider" id="stage-glider" aria-hidden="true"></span>
             <button class="stage-tab" role="tab" type="button" aria-selected="true" data-index="0">Home</button>
             <button class="stage-tab" role="tab" type="button" aria-selected="false" data-index="1">Routine</button>
             <button class="stage-tab" role="tab" type="button" aria-selected="false" data-index="2">Study Hub</button>
@@ -278,7 +282,8 @@
           </p>
         </div>
 
-        <div class="tools-tabs" role="tablist" aria-label="Filter tools by category">
+        <div class="tools-tabs" role="tablist" aria-label="Filter tools by category" id="tools-tabs">
+          <span class="tab-glider" id="tools-glider" aria-hidden="true"></span>
           <button class="tools-tab" role="tab" type="button" aria-selected="true" data-cat="all">All (14)</button>
           <button class="tools-tab" role="tab" type="button" aria-selected="false" data-cat="Academics">Academics (4)</button>
           <button class="tools-tab" role="tab" type="button" aria-selected="false" data-cat="Planning">Planning (3)</button>
