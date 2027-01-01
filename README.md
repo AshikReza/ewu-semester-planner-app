@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://ashikreza.github.io/ewu-semester-planner-app/">
-    <img src="docs/assets/svg/hero-banner.svg" alt="EWU Semester Planner — Native Flutter Android App v1.1.4" width="100%" />
+    <img src="docs/assets/svg/hero-banner.svg" alt="EWU Semester Planner — Native Flutter Android App v1.1.5" width="100%" />
   </a>
 
   <br />
@@ -10,7 +10,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.4/EWU-Semester-Planner-v1.1.4-arm64-v8a.apk"><strong>Download APK (v1.1.4 · 27.24 MB)</strong></a>
+    <a href="https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.5/EWU-Semester-Planner-v1.1.5-arm64-v8a.apk"><strong>Download APK (v1.1.5 · 27.24 MB)</strong></a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="https://ashikreza.github.io/ewu-semester-planner-app/"><strong>App Website</strong></a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -54,7 +54,7 @@ University semesters usually split across Excel advising slips, watermarked facu
 
 <a id="highlights"></a>
 
-## Highlights in `v1.1.4`
+## Highlights in `v1.1.5`
 
 | Feature | What It Does for You |
 | :--- | :--- |
@@ -200,13 +200,13 @@ Real screenshots captured directly from **SemPlan** on Android. Click any image 
 
 | Artifact | Architecture | Size | Action |
 | :--- | :--- | :--- | :--- |
-| `EWU-Semester-Planner-v1.1.4-arm64-v8a.apk` | `arm64-v8a` | `27.24 MB` | [**Download APK**](https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.4/EWU-Semester-Planner-v1.1.4-arm64-v8a.apk) |
-| `EWU-Semester-Planner-v1.1.4-arm64-v8a.apk.sha256` | Checksum | `< 1 KB` | [**Download `.sha256`**](https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.4/EWU-Semester-Planner-v1.1.4-arm64-v8a.apk.sha256) |
+| `EWU-Semester-Planner-v1.1.5-arm64-v8a.apk` | `arm64-v8a` | `27.24 MB` | [**Download APK**](https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.5/EWU-Semester-Planner-v1.1.5-arm64-v8a.apk) |
+| `EWU-Semester-Planner-v1.1.5-arm64-v8a.apk.sha256` | Checksum | `< 1 KB` | [**Download `.sha256`**](https://github.com/AshikReza/ewu-semester-planner-app/releases/download/v1.1.5/EWU-Semester-Planner-v1.1.5-arm64-v8a.apk.sha256) |
 
 ### Quick Install (60 seconds)
 
 1. Tap **[Download APK](https://github.com/AshikReza/ewu-semester-planner-app/releases/latest)** on your Android phone.
-2. Open **`EWU-Semester-Planner-v1.1.4-arm64-v8a.apk`** from your downloads or file manager.
+2. Open **`EWU-Semester-Planner-v1.1.5-arm64-v8a.apk`** from your downloads or file manager.
 3. Allow **Install unknown apps** for your browser when prompted, then tap **Install**.
 4. *(Samsung users)* If **Auto Blocker** prompts during sideloading, pause it briefly, install, and turn it back on.
 5. Open **SemPlan**, import your `.xlsx` advising slip, and optionally sign in with Google to sync with the web app.
@@ -219,10 +219,10 @@ Real screenshots captured directly from **SemPlan** on Android. Click any image 
 
 - **Package ID:** `com.ashik.semplan`
 - **Minimum Android:** Android 7.0 (API 24)
-- **Version:** `v1.1.4` (2027-01-01)
+- **Version:** `v1.1.5` (2027-01-01)
 
 ```text
-43EAC3A7F1B6EB58F3BFBE81AE53FC7755FF8A2FD1AC6E2F8FB0DDFDAB086AAB  EWU-Semester-Planner-v1.1.4-arm64-v8a.apk
+F9519EF4B3D7563D49FA0C0C61D509ED2440D148BCDD6EEC2556AFC4C2376209  EWU-Semester-Planner-v1.1.5-arm64-v8a.apk
 ```
 
 <details>
@@ -231,12 +231,12 @@ Real screenshots captured directly from **SemPlan** on Android. Click any image 
 
   **Windows PowerShell:**
   ```powershell
-  Get-FileHash .\EWU-Semester-Planner-v1.1.4-arm64-v8a.apk -Algorithm SHA256
+  Get-FileHash .\EWU-Semester-Planner-v1.1.5-arm64-v8a.apk -Algorithm SHA256
   ```
 
   **macOS / Linux / Android (Termux):**
   ```bash
-  sha256sum -c EWU-Semester-Planner-v1.1.4-arm64-v8a.apk.sha256
+  sha256sum -c EWU-Semester-Planner-v1.1.5-arm64-v8a.apk.sha256
   ```
 </details>
 

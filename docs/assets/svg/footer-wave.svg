@@ -36,6 +36,6 @@
     <path class="driftA" d="M-60,64 C180,22 360,104 600,60 C840,16 1020,98 1260,54 L1260,140 L-60,140 Z" fill="url(#wave1)"/>
     <path class="driftB" d="M-60,82 C200,50 420,114 660,76 C900,38 1060,106 1260,72 L1260,140 L-60,140 Z" fill="url(#wave2)"/>
     <text x="600" y="62" text-anchor="middle" class="sans" font-size="16" font-weight="600" fill="#FAF9F6">Built for East West University students</text>
-    <text x="600" y="90" text-anchor="middle" class="mono" font-size="11.5" fill="#F59E0B">com.ashik.semplan  ·  v1.1.4  ·  Ashik Reza</text>
+    <text x="600" y="90" text-anchor="middle" class="mono" font-size="11.5" fill="#F59E0B">com.ashik.semplan  ·  v1.1.5  ·  Ashik Reza</text>
   </g>
 </svg>
